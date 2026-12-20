@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pune quick-commerce sales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--sub:light-dark(#56616d,#9aa6b2);--line:light-dark(#e4e8ec,#27313b);--panel:light-dark(#f6f7f9,#161c22);--bar:light-dark(#2f3b47,#c5ced7);--y:#ffd84a;--up:light-dark(#12733a,#5fd08b);--down:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 20px 48px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--y);display:grid;place-items:center;color:#101418;font-weight:800}
+.demo{font-size:13px;color:var(--sub)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,textarea{font:inherit;color:inherit}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 14px;min-height:44px;cursor:pointer;font-weight:600;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;font-weight:600}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.06;margin:26px 0 8px;font-weight:800;letter-spacing:-.01em;max-width:24ch}
+.lede{color:var(--sub);margin:0 0 22px;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chips button{border:1px solid var(--line);background:none;border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;font-size:14px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi.key{background:var(--y);border-color:var(--y);color:#101418}
+.kpi b{display:block;font-size:13px;font-weight:600;color:var(--sub)}
+.kpi.key b,.kpi.key small{color:#3a3320}
+.kpi span{display:block;font-size:28px;font-weight:800;line-height:1.2;margin:4px 0 2px}
+.kpi small{font-size:13px;font-weight:600}
+.up{color:var(--up)}.down{color:var(--down)}.kpi.key .up{color:#0b5a2a}.kpi.key .down{color:#8f1d16}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+section h2{font-size:19px;margin:0 0 4px;font-weight:800}
+section p.hint{margin:0 0 12px;color:var(--sub);font-size:14px}
+.chart{position:relative;height:280px}
+.chart svg{display:block;width:100%;height:100%}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translateX(-50%)}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;border:0;background:none;padding:6px 4px;border-radius:8px;cursor:pointer;text-align:left;min-height:44px;width:100%}
+.row:hover{background:var(--panel)}
+.row .nm{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:6px}
+.row.sel .fill,.row.top .fill{background:var(--y)}
+.row .v{font-size:14px;font-weight:700;text-align:right;white-space:nowrap}
+.row .v i{font-style:normal;color:var(--sub);font-weight:500;margin-left:6px}
+.band{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.heat{display:grid;grid-template-columns:8.5em repeat(24,minmax(22px,1fr));gap:2px;min-width:720px;font-size:12px}
+.heat div{height:26px;border-radius:4px}
+.heat .lb{background:none;font-size:13px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.heat .hr{background:none;color:var(--sub);text-align:center;height:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--sub);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.how div{background:var(--panel);border-radius:12px;padding:14px 16px;font-size:14px}
+.how strong{display:block;font-size:15px;margin-bottom:4px}
+details{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:140px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-family:ui-monospace,monospace}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;margin-top:8px}
+.foot{margin-top:24px;font-size:13px;color:var(--sub)}
+.boot{padding:40px 20px;font-size:17px}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .35s ease}}
+@media(max-width:600px){.wrap{padding:14px 14px 40px}.row{grid-template-columns:7em minmax(0,1fr) auto}.kpi span{font-size:24px}.heat{grid-template-columns:7em repeat(24,minmax(20px,1fr))}}
+</style>
+</head>
+<body>
+<div id="root"><p class="boot" id="boot">Loading Pune sales data…</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const {useState, useMemo, useEffect, useRef} = React;
+const html = htm.bind(React.createElement);
+
+const inr = n => n >= 1e7 ? '₹' + (n / 1e7).toFixed(2) + ' Cr' : n >= 1e5 ? '₹' + (n / 1e5).toFixed(1) + ' L' : '₹' + Math.round(n).toLocaleString('en-IN');
+const num = n => Math.round(n).toLocaleString('en-IN');
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD = s => { const [y, m, d] = s.split('-').map(Number); return d + ' ' + MON[m - 1]; };
+
+function agg(D, f) {
+  const R = D.rows, n = R.o.length, last = D.dates.length - 1;
+  const from = last - f.days + 1, pFrom = from - f.days;
+  const z = () => ({o: 0, g: 0, u: 0, x: 0, m: 0, n: 0, k: 0});
+  const cur = z(), prev = z();
+  const daily = Array.from({length: f.days}, () => 0);
+  const st = D.stores.map(z), ct = D.cats.map(z);
+  for (let i = 0; i < n; i++) {
+    const d = R.d[i];
+    if (d < pFrom) continue;
+    const sOk = f.store < 0 || R.s[i] === f.store, cOk = f.cat < 0 || R.c[i] === f.cat;
+    const add = t => { t.o += R.o[i]; t.g += R.g[i]; t.u += R.u[i]; t.x += R.x[i]; t.m += R.t[i] * R.o[i]; t.n += R.n[i]; t.k += R.k[i]; };
+    if (d >= from) {
+      if (sOk && cOk) { add(cur); daily[d - from] += R.g[i]; }
+      if (cOk) add(st[R.s[i]]);
+      if (sOk) add(ct[R.c[i]]);
+    } else if (sOk && cOk) add(prev);
+  }
+  return {cur, prev, hasPrev: pFrom >= 0, daily, dates: D.dates.slice(from), st, ct};
+}
+const kpi = t => ({gmv: t.g, orders: t.o, aov: t.o ? t.g / t.o : 0, mins: t.o ? t.m / t.o / 10 : 0, ontime: t.o ? 100 - t.n / t.o * 100 : 0, canc: t.o ? t.k / t.o * 100 : 0});
+
+function Change({a, b, has, invert, pts}) {
+  if (!has || !b) return html`<small style=${{color: 'var(--sub)'}}>no earlier period in data</small>`;
+  const d = pts ? a - b : (a - b) / b * 100;
+  const good = invert ? d < 0 : d > 0;
+  return html`<small class=${good ? 'up' : 'down'}>${d > 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}${pts ? ' pts' : '%'} vs previous</small>`;
+}
+
+function Trend({dates, vals, dates0}) {
+  const ref = useRef(null);
+  const [w, setW] = useState(600);
+  const [hov, setHov] = useState(-1);
+  useEffect(() => { const el = ref.current; const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); return () => ro.disconnect(); }, []);
+  const h = 280, pl = 52, pr = 12, pt = 16, pb = 30;
+  const max = Math.max(...vals) * 1.1 || 1;
+  const x = i => pl + (vals.length < 2 ? 0 : i * (w - pl - pr) / (vals.length - 1));
+  const y = v => pt + (1 - v / max) * (h - pt - pb);
+  const ma = vals.map((_, i) => { const s = vals.slice(Math.max(0, i - 6), i + 1); return s.reduce((a, b) => a + b, 0) / s.length; });
+  const line = vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+  const area = line + `L${x(vals.length - 1)} ${y(0)}L${x(0)} ${y(0)}Z`;
+  const maLine = ma.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+  const ticks = [0, .25, .5, .75, 1].map(t => max * t);
+  const step = Math.max(1, Math.ceil(vals.length / Math.max(2, Math.floor(w / 90))));
+  const di = dates.indexOf('2026-11-08');
+  const move = e => { const r = ref.current.getBoundingClientRect(); const px = e.clientX - r.left; const i = Math.round((px - pl) / ((w - pl - pr) / Math.max(1, vals.length - 1))); setHov(Math.max(0, Math.min(vals.length - 1, i))); };
+  return html`<div class="chart" ref=${ref} onMouseMove=${move} onMouseLeave=${() => setHov(-1)}>
+    <svg viewBox=${`0 0 ${w} ${h}`} role="img" aria-label="Daily GMV with 7-day average">
+      ${ticks.map(t => html`<g key=${t}><line x1=${pl} x2=${w - pr} y1=${y(t)} y2=${y(t)} stroke="var(--line)"/><text x=${pl - 8} y=${y(t) + 4} text-anchor="end" font-size="12" fill="var(--sub)">${t >= 1e5 ? inr(t).replace('₹', '') : t ? Math.round(t / 1e3) + 'K' : '0'}</text></g>`)}
+      ${di >= 0 && html`<g><line x1=${x(di)} x2=${x(di)} y1=${pt} y2=${y(0)} stroke="var(--sub)" stroke-dasharray="3 4"/><text x=${x(di) + 6} y=${pt + 12} font-size="12" fill="var(--sub)">Diwali</text></g>`}
+      <path d=${area} fill="var(--y)" opacity=".38"/>
+      <path d=${line} fill="none" stroke="var(--ink)" stroke-width="1.4" opacity=".55"/>
+      <path d=${maLine} fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+      ${vals.map((_, i) => i % step === 0 && html`<text key=${i} x=${x(i)} y=${h - 8} text-anchor="middle" font-size="12" fill="var(--sub)">${fmtD(dates[i])}</text>`)}
+      ${hov >= 0 && html`<circle cx=${x(hov)} cy=${y(vals[hov])} r="5" fill="var(--ink)"/>`}
+    </svg>
+    ${hov >= 0 && html`<div class="tip" style=${{left: Math.min(Math.max(x(hov), 70), w - 70) + 'px'}}>${fmtD(dates[hov])} · ${inr(vals[hov])}</div>`}
+  </div>`;
+}
+
+function Bars({items, total, sel, onPick, extra}) {
+  const max = Math.max(...items.map(t => t.g)) || 1;
+  const order = items.map((t, i) => ({...t, i})).sort((a, b) => b.g - a.g);
+  return html`<div class="rows">${order.map((t, r) => html`
+    <button key=${t.name} class=${'row' + (sel === t.i ? ' sel' : '') + (sel < 0 && r === 0 ? ' top' : '')} aria-pressed=${sel === t.i} onClick=${() => onPick(sel === t.i ? -1 : t.i)}>
+      <span class="nm">${t.name}</span>
+      <span class="track"><span class="fill" style=${{display: 'block', width: (t.g / max * 100).toFixed(1) + '%'}}></span></span>
+      <span class="v">${inr(t.g)}<i>${total ? (t.g / total * 100).toFixed(0) + '%' : ''}${extra ? ' · ' + extra(t) : ''}</i></span>
+    </button>`)}</div>`;
+}
+
+function parseCsv(text) {
+  const lines = text.trim().split(/\r?\n/).filter(Boolean);
+  const head = lines.shift().split(',').map(s => s.trim().toLowerCase());
+  const need = ['date', 'store', 'category', 'orders', 'gmv'];
+  for (const k of need) if (!head.includes(k)) throw new Error('Missing column: ' + k);
+  const ix = k => head.indexOf(k);
+  const recs = lines.map(l => l.split(','));
+  const dates = [...new Set(recs.map(r => r[ix('date')].trim()))].sort();
+  const stores = [...new Set(recs.map(r => r[ix('store')].trim()))];
+  const cats = [...new Set(recs.map(r => r[ix('category')].trim()))];
+  const rows = {d: [], s: [], c: [], o: [], g: [], u: [], x: [], t: [], n: [], k: []};
+  const v = (r, k, d) => ix(k) >= 0 ? Number(r[ix(k)]) || 0 : d;
+  for (const r of recs) {
+    const o = v(r, 'orders', 0);
+    rows.d.push(dates.indexOf(r[ix('date')].trim())); rows.s.push(stores.indexOf(r[ix('store')].trim())); rows.c.push(cats.indexOf(r[ix('category')].trim()));
+    rows.o.push(o); rows.g.push(v(r, 'gmv', 0)); rows.u.push(v(r, 'units', 0)); rows.x.push(v(r, 'discount', 0));
+    rows.t.push(v(r, 'delivery_min', 0) * 10); rows.n.push(v(r, 'late', 0)); rows.k.push(v(r, 'cancelled', 0));
+  }
+  return {dates, stores, cats, rows, hourly: null, skus: [], note: 'Your pasted data'};
+}
+
+function App({data, init}) {
+  const [D, setD] = useState(data);
+  const [days, setDays] = useState(init.days || 30);
+  const [store, setStore] = useState(init.store ?? -1);
+  const [cat, setCat] = useState(init.cat ?? -1);
+  const [csv, setCsv] = useState('');
+  const [err, setErr] = useState('');
+  const maxDays = D.dates.length;
+  const span = Math.min(days, maxDays);
+  const A = useMemo(() => agg(D, {days: span, store, cat}), [D, span, store, cat]);
+  const k = kpi(A.cur), p = kpi(A.prev);
+  const stores = A.st.map((t, i) => ({...t, name: D.stores[i]}));
+  const cats = A.ct.map((t, i) => ({...t, name: D.cats[i]}));
+  const stTotal = stores.reduce((a, t) => a + t.g, 0), ctTotal = cats.reduce((a, t) => a + t.g, 0);
+  const topS = [...stores].sort((a, b) => b.g - a.g)[0], topC = [...cats].sort((a, b) => b.g - a.g)[0];
+  const scope = (store >= 0 ? D.stores[store] : 'Pune') + (cat >= 0 ? ' ' + D.cats[cat].toLowerCase() : '');
+  const ch = A.hasPrev && p.gmv ? (k.gmv - p.gmv) / p.gmv * 100 : null;
+  const title = ch === null ? `${scope} sold ${inr(k.gmv)} in ${span} days` : `${scope} GMV ${ch >= 0 ? 'up' : 'down'} ${Math.abs(ch).toFixed(1)}% to ${inr(k.gmv)} in ${span} days`;
+  const peak = A.daily.indexOf(Math.max(...A.daily));
+  const lede = `${store < 0 ? topS.name + ' is the biggest dark store with ' + (topS.g / stTotal * 100).toFixed(0) + '% of sales. ' : ''}${cat < 0 ? topC.name + ' leads the basket. ' : ''}The best day was ${fmtD(A.dates[peak])} at ${inr(A.daily[peak])}.${A.hasPrev && D.dates.indexOf('2026-11-08') >= D.dates.length - 2 * span && D.dates.indexOf('2026-11-08') < D.dates.length - span ? ' The comparison period included the Diwali peak.' : ''}`;
+  const heat = D.hourly;
+  const hmax = heat ? Math.max(...heat.flat()) : 1;
+  const skus = (D.skus || []).filter(s => cat < 0 || s[1] === cat).sort((a, b) => b[3] - a[3]).slice(0, 8);
+  const load = () => { try { const nd = parseCsv(csv); setD(nd); setStore(-1); setCat(-1); setErr(''); } catch (e) { setErr(e.message); } };
+  const opts = [7, 30, 90].filter(d => d <= maxDays || d === 7);
+  return html`<div class="wrap">
+    <header>
+      <div class="brand"><span class="logo">Q</span><span>Q-Mart Pune · Sales analytics<div class="demo">${D.note.startsWith('Synthetic') ? 'Synthetic demo data · through ' + fmtD(D.dates[D.dates.length - 1]) + ' 2026' : D.note}</div></span></div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Period">${opts.map(d => html`<button key=${d} aria-pressed=${span === Math.min(d, maxDays)} onClick=${() => setDays(d)}>${d}D</button>`)}</div>
+        <label><span style=${{position: 'absolute', left: '-9999px'}}>Dark store</span>
+          <select id="store" value=${store} onChange=${e => setStore(Number(e.target.value))}>
+            <option value="-1">All dark stores</option>${D.stores.map((s, i) => html`<option key=${s} value=${i}>${s}</option>`)}
+          </select></label>
+      </div>
+    </header>
+    <h1>${title}</h1>
+    <p class="lede">${lede}</p>
+    <div class="chips" role="group" aria-label="Category">
+      <button aria-pressed=${cat < 0} onClick=${() => setCat(-1)}>All categories</button>
+      ${D.cats.map((c, i) => html`<button key=${c} aria-pressed=${cat === i} onClick=${() => setCat(cat === i ? -1 : i)}>${c}</button>`)}
+    </div>
+    <div class="kpis">
+      <div class="kpi key"><b>GMV</b><span>${inr(k.gmv)}</span><${Change} a=${k.gmv} b=${p.gmv} has=${A.hasPrev}/></div>
+      <div class="kpi"><b>Orders</b><span>${num(k.orders)}</span><${Change} a=${k.orders} b=${p.orders} has=${A.hasPrev}/></div>
+      <div class="kpi"><b>Avg basket</b><span>${inr(k.aov)}</span><${Change} a=${k.aov} b=${p.aov} has=${A.hasPrev}/></div>
+      <div class="kpi"><b>Avg delivery</b><span>${k.mins.toFixed(1)} min</span><${Change} a=${k.mins} b=${p.mins} has=${A.hasPrev} invert/></div>
+      <div class="kpi"><b>Delivered in 10 min</b><span>${k.ontime.toFixed(1)}%</span><${Change} a=${k.ontime} b=${p.ontime} has=${A.hasPrev} pts/></div>
+      <div class="kpi"><b>Cancelled</b><span>${k.canc.toFixed(2)}%</span><${Change} a=${k.canc} b=${p.canc} has=${A.hasPrev} pts invert/></div>
+    </div>
+    <div class="grid">
+      <section><h2>Daily GMV</h2><p class="hint">Thin line is each day, thick line the 7-day average. Hover for a day's figure.</p>
+        <${Trend} dates=${A.dates} vals=${A.daily}/></section>
+      <section><h2>Dark stores</h2><p class="hint">Share of sales and average delivery time. Tap a store to filter.</p>
+        <${Bars} items=${stores} total=${stTotal} sel=${store} onPick=${setStore} extra=${t => (t.o ? (t.m / t.o / 10).toFixed(1) : '0') + ' min'}/></section>
+    </div>
+    <div class="grid band">
+      <section><h2>Category mix</h2><p class="hint">Sales by category for the selected stores. Tap one to filter.</p>
+        <${Bars} items=${cats} total=${ctTotal} sel=${cat} onPick=${setCat}/></section>
+      <section><h2>Top products</h2><p class="hint">Best sellers by revenue, last 90 days${cat >= 0 ? ', ' + D.cats[cat].toLowerCase() : ''}.</p>
+        ${skus.length ? html`<table><thead><tr><th>Product</th><th class="n">Units</th><th class="n">Revenue</th></tr></thead>
+        <tbody>${skus.map(s => html`<tr key=${s[0]}><td>${s[0]}</td><td class="n">${num(s[2])}</td><td class="n">${inr(s[3])}</td></tr>`)}</tbody></table>` : html`<p class="hint">No product detail in this data.</p>`}
+      </section>
+    </div>
+    ${heat && html`<section class="band"><h2>When Pune orders</h2><p class="hint">Orders by hour of day on an average day. Evening peaks run later in the IT belt of Hinjewadi, Wakad and Baner.</p>
+      <div class="scroll"><div class="heat">
+        <div class="lb"></div>${Array.from({length: 24}, (_, h) => html`<div key=${'h' + h} class="hr">${h % 3 === 0 ? (h % 12 || 12) + (h < 12 ? 'a' : 'p') : ''}</div>`)}
+        ${heat.map((r, si) => html`<${React.Fragment} key=${si}><div class="lb" style=${{opacity: store < 0 || store === si ? 1 : .4}}>${D.stores[si]}</div>
+          ${r.map((v, h) => html`<div key=${h} title=${D.stores[si] + ', ' + h + ':00 · ' + v + ' orders'} style=${{background: `color-mix(in srgb, var(--y) ${Math.round(v / hmax * 100)}%, var(--panel))`, opacity: store < 0 || store === si ? 1 : .35}}></div>`)}</${React.Fragment}>`)}
+      </div></div></section>`}
+    <section class="band"><h2>How this dashboard is built</h2><p class="hint">No BI licence. One HTML page, React from a CDN, and the data in a JSON file beside it.</p>
+      <div class="how">
+        <div><strong>Data</strong>90 days of orders, GMV, delivery time and cancellations for 8 dark stores and 8 categories (synthetic).</div>
+        <div><strong>Logic</strong>Filters and period comparisons run in the browser in about 150 lines of plain JavaScript.</div>
+        <div><strong>In production</strong>Swap data.json for an API call over the warehouse (Snowflake, Postgres or BigQuery), and the same page shows live numbers.</div>
+      </div></section>
+    <details><summary>Use your own data</summary>
+      <p>Paste a CSV with the columns date, store, category, orders, gmv and, if you have them, units, discount, delivery_min, late, cancelled. One row per day, store and category.</p>
+      <textarea id="csv" value=${csv} onInput=${e => setCsv(e.target.value)} placeholder="date,store,category,orders,gmv&#10;2026-12-01,Baner,Dairy,320,38400"></textarea>
+      <button class="btn" onClick=${load}>Load my data</button> ${err && html`<span class="down"> ${err}</span>`}
+    </details>
+    <p class="foot">${D.note.startsWith('Synthetic') ? 'All figures are synthetic, made for this demo. Q-Mart is a made-up brand, not Blinkit, Swiggy Instamart or Zepto.' : ''}</p>
+  </div>`;
+}
+
+function start(saved) {
+  fetch('data.json').then(r => r.json()).then(data => {
+    ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} data=${data} init=${saved || {}}/>`);
+  }).catch(() => { document.getElementById('boot').textContent = 'The sales data could not be loaded. Reload the page to try again.'; });
+}
+start({});
+}
+</script>
+</body>
+</html>
